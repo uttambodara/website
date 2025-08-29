@@ -1,0 +1,58 @@
+<html>
+
+<head>
+    <title>Digitalwinx</title>
+</head>
+
+<body>
+
+
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+        <div class="visitor-box">
+            <h5 id="visitorText">
+                Total Visitors :
+                <span id="visitorCount" class="counter-box">Loading...</span>
+            </h5>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+        // Your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDgZh1QDSw8_gOF0snzcH7i-wOhLAH_6Lg",
+            authDomain: "portfolio-90b62.firebaseapp.com",
+            databaseURL: "https://portfolio-90b62-default-rtdb.firebaseio.com",
+            projectId: "portfolio-90b62",
+            storageBucket: "portfolio-90b62.appspot.com",
+            messagingSenderId: "673796157985",
+            appId: "1:673796157985:web:99c759eb347b6eb039e960"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Reference to visitor count
+        const visitorCountRef = database.ref("visitorCount");
+
+        // 🔁 Increment count every time the page loads (even refresh)
+        visitorCountRef.transaction((currentCount) => {
+            return (currentCount || 0) + 1;
+        });
+
+        // Display visitor count
+        visitorCountRef.on("value", (snapshot) => {
+            document.getElementById("visitorCount").textContent = snapshot.val();
+        });
+    </script>
+</body>
+
+</html>
